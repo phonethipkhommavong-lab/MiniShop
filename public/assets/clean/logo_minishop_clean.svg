@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 300" fill="none">
+  <defs>
+    <linearGradient id="msSurf" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="52%" stop-color="#DFF7FF" />
+      <stop offset="100%" stop-color="#8CE0FA" />
+    </linearGradient>
+    <linearGradient id="msExtr" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0EA5E9" />
+      <stop offset="100%" stop-color="#075985" />
+    </linearGradient>
+    <filter id="msShadow" x="-15%" y="-15%" width="130%" height="135%">
+      <feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#075985" flood-opacity="0.34" />
+    </filter>
+  </defs>
+  <g filter="url(#msShadow)" font-family="'Lobster', 'Brush Script MT', 'Segoe Script', cursive" font-weight="700">
+    <text x="180" y="132" text-anchor="middle" font-size="108" fill="url(#msExtr)" stroke="url(#msExtr)" stroke-width="20" stroke-linejoin="round" transform="translate(0,7)">Mini</text>
+    <text x="180" y="132" text-anchor="middle" font-size="108" fill="#0284C7" stroke="#0369A1" stroke-width="14" stroke-linejoin="round">Mini</text>
+    <text x="180" y="132" text-anchor="middle" font-size="108" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="8" stroke-linejoin="round">Mini</text>
+    <text x="180" y="132" text-anchor="middle" font-size="108" fill="url(#msSurf)">Mini</text>
+  </g>
+  <g filter="url(#msShadow)" font-family="'Lobster', 'Brush Script MT', 'Segoe Script', cursive" font-weight="700">
+    <text x="180" y="242" text-anchor="middle" font-size="112" fill="url(#msExtr)" stroke="url(#msExtr)" stroke-width="20" stroke-linejoin="round" transform="translate(0,7)">Shop</text>
+    <text x="180" y="242" text-anchor="middle" font-size="112" fill="#0284C7" stroke="#0369A1" stroke-width="14" stroke-linejoin="round">Shop</text>
+    <text x="180" y="242" text-anchor="middle" font-size="112" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="8" stroke-linejoin="round">Shop</text>
+    <text x="180" y="242" text-anchor="middle" font-size="112" fill="url(#msSurf)">Shop</text>
+  </g>
+</svg>

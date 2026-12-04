@@ -1,0 +1,7 @@
+{
+  "rewrites": [
+    { "source": "/api/gemini", "destination": "/api/gemini" },
+    { "source": "/api/(.*)", "destination": "/api" },
+    { "source": "/((?!api/|assets/|src/assets/|icons/|favicon\\.ico|manifest\\.json|service-worker\\.js).*)", "destination": "/index.html" }
+  ]
+}

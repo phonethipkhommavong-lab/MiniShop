@@ -1,0 +1,126 @@
+export interface WorldCountry {
+  code: string;
+  flag: string;
+  lo: string;
+  th: string;
+  en: string;
+  zh: string;
+}
+
+export const WORLD_COUNTRIES: WorldCountry[] = [
+  { code: 'LA', flag: '🇱🇦', lo: 'ລາວ (ສປປ ລາວ)', th: 'ลาว', en: 'Laos', zh: '老挝' },
+  { code: 'TH', flag: '🇹🇭', lo: 'ໄທ', th: 'ไทย', en: 'Thailand', zh: '泰国' },
+  { code: 'CN', flag: '🇨🇳', lo: 'ຈີນ', th: 'จีน', en: 'China', zh: '中国' },
+  { code: 'VN', flag: '🇻🇳', lo: 'ຫວຽດນາມ', th: 'เวียดนาม', en: 'Vietnam', zh: '越南' },
+  { code: 'KH', flag: '🇰🇭', lo: 'ກຳປູເຈຍ', th: 'กัมพูชา', en: 'Cambodia', zh: '柬埔寨' },
+  { code: 'MM', flag: '🇲🇲', lo: 'ມຽນມາ', th: 'เมียนมา', en: 'Myanmar', zh: '缅甸' },
+  { code: 'MY', flag: '🇲🇾', lo: 'ມາເລເຊຍ', th: 'มาเลเซีย', en: 'Malaysia', zh: '马来西亚' },
+  { code: 'SG', flag: '🇸🇬', lo: 'ສິງກະໂປ', th: 'สิงคโปร์', en: 'Singapore', zh: '新加坡' },
+  { code: 'ID', flag: '🇮🇩', lo: 'ອິນໂດເນເຊຍ', th: 'อินโดนีเซีย', en: 'Indonesia', zh: '印度尼西亚' },
+  { code: 'PH', flag: '🇵🇭', lo: 'ຟິລິບປິນ', th: 'ฟิลิปปินส์', en: 'Philippines', zh: '菲律宾' },
+  { code: 'BN', flag: '🇧🇳', lo: 'ບຣູໄນ', th: 'บรูไน', en: 'Brunei', zh: '文莱' },
+  { code: 'TL', flag: '🇹🇱', lo: 'ຕີມໍ-ເລສເຕ', th: 'ติมอร์-เลสเต', en: 'Timor-Leste', zh: '东帝汶' },
+  { code: 'JP', flag: '🇯🇵', lo: 'ຍີ່ປຸ່ນ', th: 'ญี่ปุ่น', en: 'Japan', zh: '日本' },
+  { code: 'KR', flag: '🇰🇷', lo: 'ເກົາຫຼີໃຕ້', th: 'เกาหลีใต้', en: 'South Korea', zh: '韩国' },
+  { code: 'TW', flag: '🇹🇼', lo: 'ໄຕ້ຫວັນ', th: 'ไต้หวัน', en: 'Taiwan', zh: '台湾' },
+  { code: 'HK', flag: '🇭🇰', lo: 'ຮົງກົງ', th: 'ฮ่องกง', en: 'Hong Kong', zh: '香港' },
+  { code: 'MO', flag: '🇲🇴', lo: 'ມາເກົ້າ', th: 'มาเก๊า', en: 'Macau', zh: '澳门' },
+  { code: 'IN', flag: '🇮🇳', lo: 'ອິນເດຍ', th: 'อินเดีย', en: 'India', zh: '印度' },
+  { code: 'PK', flag: '🇵🇰', lo: 'ປາກີສະຖານ', th: 'ปากีสถาน', en: 'Pakistan', zh: '巴基斯坦' },
+  { code: 'BD', flag: '🇧🇩', lo: 'ບັງກະລາເທດ', th: 'บังกลาเทศ', en: 'Bangladesh', zh: '孟加拉国' },
+  { code: 'LK', flag: '🇱🇰', lo: 'ສີລັງກາ', th: 'ศรีลังกา', en: 'Sri Lanka', zh: '斯里兰卡' },
+  { code: 'NP', flag: '🇳🇵', lo: 'ເນປານ', th: 'เนปาล', en: 'Nepal', zh: '尼泊尔' },
+  { code: 'BT', flag: '🇧🇹', lo: 'ພູຖານ', th: 'ภูฏาน', en: 'Bhutan', zh: '不丹' },
+  { code: 'MV', flag: '🇲🇻', lo: 'ມັນດີຟ', th: 'มัลดีฟส์', en: 'Maldives', zh: '马尔代夫' },
+  { code: 'MN', flag: '🇲🇳', lo: 'ມົງໂກລີ', th: 'มองโกเลีย', en: 'Mongolia', zh: '蒙古' },
+  { code: 'KZ', flag: '🇰🇿', lo: 'ຄາຊັກສະຖານ', th: 'คาซัคสถาน', en: 'Kazakhstan', zh: '哈萨克斯坦' },
+  { code: 'UZ', flag: '🇺🇿', lo: 'ອຸສເບກິສະຖານ', th: 'อุซเบกิสถาน', en: 'Uzbekistan', zh: '乌兹别克斯坦' },
+  { code: 'US', flag: '🇺🇸', lo: 'ສະຫະລັດອາເມລິກາ', th: 'สหรัฐอเมริกา', en: 'United States', zh: '美国' },
+  { code: 'CA', flag: '🇨🇦', lo: 'ການາດາ', th: 'แคนาดา', en: 'Canada', zh: '加拿大' },
+  { code: 'MX', flag: '🇲🇽', lo: 'ເມັກຊິໂກ', th: 'เม็กซิโก', en: 'Mexico', zh: '墨西哥' },
+  { code: 'BR', flag: '🇧🇷', lo: 'ບຣາຊິນ', th: 'บราซิล', en: 'Brazil', zh: '巴西' },
+  { code: 'AR', flag: '🇦🇷', lo: 'ອາເຈນຕິນາ', th: 'อาร์เจนตินา', en: 'Argentina', zh: '阿根廷' },
+  { code: 'CL', flag: '🇨🇱', lo: 'ຊິລີ', th: 'ชิลี', en: 'Chile', zh: '智利' },
+  { code: 'CO', flag: '🇨🇴', lo: 'ໂຄລົມເບຍ', th: 'โคลอมเบีย', en: 'Colombia', zh: '哥伦比亚' },
+  { code: 'PE', flag: '🇵🇪', lo: 'ເປຣູ', th: 'เปรู', en: 'Peru', zh: '秘鲁' },
+  { code: 'GB', flag: '🇬🇧', lo: 'ສະຫະລາຊະອານາຈັກ (ອັງກິດ)', th: 'สหราชอาณาจักร (อังกฤษ)', en: 'United Kingdom', zh: '英国' },
+  { code: 'FR', flag: '🇫🇷', lo: 'ຝຣັ່ງ', th: 'ฝรั่งเศส', en: 'France', zh: '法国' },
+  { code: 'DE', flag: '🇩🇪', lo: 'ເຢຍລະມັນ', th: 'เยอรมนี', en: 'Germany', zh: '德国' },
+  { code: 'IT', flag: '🇮🇹', lo: 'ອີຕາລີ', th: 'อิตาลี', en: 'Italy', zh: '意大利' },
+  { code: 'ES', flag: '🇪🇸', lo: 'ສະເປນ', th: 'สเปน', en: 'Spain', zh: '西班牙' },
+  { code: 'PT', flag: '🇵🇹', lo: 'ປອກຕຸຍການ', th: 'โปรตุเกส', en: 'Portugal', zh: '葡萄牙' },
+  { code: 'NL', flag: '🇳🇱', lo: 'ເນເທີແລນ', th: 'เนเธอร์แลนด์', en: 'Netherlands', zh: '荷兰' },
+  { code: 'BE', flag: '🇧🇪', lo: 'ແບນຊິກ', th: 'เบลเยียม', en: 'Belgium', zh: '比利时' },
+  { code: 'CH', flag: '🇨🇭', lo: 'ສະວິດເຊີແລນ', th: 'สวิตเซอร์แลนด์', en: 'Switzerland', zh: '瑞士' },
+  { code: 'AT', flag: '🇦🇹', lo: 'ອອສເຕຣຍ', th: 'ออสเตรีย', en: 'Austria', zh: '奥地利' },
+  { code: 'SE', flag: '🇸🇪', lo: 'ສະວີເດນ', th: 'สวีเดน', en: 'Sweden', zh: '瑞典' },
+  { code: 'NO', flag: '🇳🇴', lo: 'ນໍເວ', th: 'นอร์เวย์', en: 'Norway', zh: '挪威' },
+  { code: 'DK', flag: '🇩🇰', lo: 'ເດນມາກ', th: 'เดนมาร์ก', en: 'Denmark', zh: '丹麦' },
+  { code: 'FI', flag: '🇫🇮', lo: 'ຟິນແລນ', th: 'ฟินแลนด์', en: 'Finland', zh: '芬兰' },
+  { code: 'PL', flag: '🇵🇱', lo: 'ໂປແລນ', th: 'โปแลนด์', en: 'Poland', zh: '波兰' },
+  { code: 'CZ', flag: '🇨🇿', lo: 'ເຊັກເກຍ', th: 'เช็กเกีย', en: 'Czech Republic', zh: '捷克' },
+  { code: 'GR', flag: '🇬🇷', lo: 'ກຣີຊ', th: 'กรีซ', en: 'Greece', zh: '希腊' },
+  { code: 'IE', flag: '🇮🇪', lo: 'ໄອແລນ', th: 'ไอร์แลนด์', en: 'Ireland', zh: '爱尔兰' },
+  { code: 'RU', flag: '🇷🇺', lo: 'ຣັດເຊຍ', th: 'รัสเซีย', en: 'Russia', zh: '俄罗斯' },
+  { code: 'UA', flag: '🇺🇦', lo: 'ຢູເຄຣນ', th: 'ยูเครน', en: 'Ukraine', zh: '乌克兰' },
+  { code: 'TR', flag: '🇹🇷', lo: 'ຕຸລະກີ', th: 'ตุรกี', en: 'Turkey', zh: '土耳其' },
+  { code: 'AU', flag: '🇦🇺', lo: 'ອອສເຕຣເລຍ', th: 'ออสเตรเลีย', en: 'Australia', zh: '澳大利亚' },
+  { code: 'NZ', flag: '🇳🇿', lo: 'ນິວຊີແລນ', th: 'นิวซีแลนด์', en: 'New Zealand', zh: '新西兰' },
+  { code: 'AE', flag: '🇦🇪', lo: 'ສະຫະລັດອາຣັບເອມີເຣດ', th: 'สหรัฐอาหรับเอมิเรตส์', en: 'United Arab Emirates', zh: '阿联酋' },
+  { code: 'SA', flag: '🇸🇦', lo: 'ຊາອຸດີອາຣະເບຍ', th: 'ซาอุดีอาระเบีย', en: 'Saudi Arabia', zh: '沙特阿拉伯' },
+  { code: 'QA', flag: '🇶🇦', lo: 'ກາຕາ', th: 'กาตาร์', en: 'Qatar', zh: '卡塔尔' },
+  { code: 'KW', flag: '🇰🇼', lo: 'ຄູເວດ', th: 'คูเวต', en: 'Kuwait', zh: '科威特' },
+  { code: 'OM', flag: '🇴🇲', lo: 'ໂອມານ', th: 'โอมาน', en: 'Oman', zh: '阿曼' },
+  { code: 'BH', flag: '🇧🇭', lo: 'ບາເຣນ', th: 'บาห์เรน', en: 'Bahrain', zh: '巴林' },
+  { code: 'IL', flag: '🇮🇱', lo: 'ອິດສະຣາເອນ', th: 'อิสราเอล', en: 'Israel', zh: '以色列' },
+  { code: 'JO', flag: '🇯🇴', lo: 'ຈໍແດນ', th: 'จอร์แดน', en: 'Jordan', zh: '约旦' },
+  { code: 'EG', flag: '🇪🇬', lo: 'ອີຢິບ', th: 'อียิปต์', en: 'Egypt', zh: '埃及' },
+  { code: 'ZA', flag: '🇿🇦', lo: 'ອາຟຣິກາໃຕ້', th: 'แอฟริกาใต้', en: 'South Africa', zh: '南非' },
+  { code: 'MA', flag: '🇲🇦', lo: 'ໂມຣັອກໂຄ', th: 'โมร็อกโก', en: 'Morocco', zh: '摩洛哥' },
+  { code: 'NG', flag: '🇳🇬', lo: 'ໄນຈີເຣຍ', th: 'ไนจีเรีย', en: 'Nigeria', zh: '尼日利亚' },
+  { code: 'KE', flag: '🇰🇪', lo: 'ເຄນຢາ', th: 'เคนยา', en: 'Kenya', zh: '肯尼亚' },
+  { code: 'ET', flag: '🇪🇹', lo: 'ເອທິໂອເປຍ', th: 'เอธิโอเปีย', en: 'Ethiopia', zh: '埃塞俄比亚' },
+  { code: 'GH', flag: '🇬🇭', lo: 'ການາ', th: 'กานา', en: 'Ghana', zh: '加纳' },
+  { code: 'HU', flag: '🇭🇺', lo: 'ຮັງກາຣີ', th: 'ฮังการี', en: 'Hungary', zh: '匈牙利' },
+  { code: 'RO', flag: '🇷🇴', lo: 'ໂຣມາເນຍ', th: 'โรมาเนีย', en: 'Romania', zh: '罗马尼亚' },
+  { code: 'BG', flag: '🇧🇬', lo: 'ບັນແກເຣຍ', th: 'บัลแกเรีย', en: 'Bulgaria', zh: '保加利亚' },
+  { code: 'HR', flag: '🇭🇷', lo: 'ໂຄຣເອເຊຍ', th: 'โครเอเชีย', en: 'Croatia', zh: '克罗地亚' },
+  { code: 'RS', flag: '🇷🇸', lo: 'ເຊີເບຍ', th: 'เซอร์เบีย', en: 'Serbia', zh: '塞尔维亚' },
+  { code: 'SK', flag: '🇸🇰', lo: 'ສະໂລວາເກຍ', th: 'สโลวาเกีย', en: 'Slovakia', zh: '斯洛伐克' },
+  { code: 'SI', flag: '🇸🇮', lo: 'ສະໂລເວເນຍ', th: 'สโลวีเนีย', en: 'Slovenia', zh: '斯洛文尼亚' },
+  { code: 'IS', flag: '🇮🇸', lo: 'ໄອສແລນ', th: 'ไอซ์แลนด์', en: 'Iceland', zh: '冰岛' },
+  { code: 'LU', flag: '🇱🇺', lo: 'ລັກເຊມເບີກ', th: 'ลักเซมเบิร์ก', en: 'Luxembourg', zh: '卢森堡' },
+  { code: 'EC', flag: '🇪🇨', lo: 'ເອກວາດໍ', th: 'เอกวาดอร์', en: 'Ecuador', zh: '厄瓜多尔' },
+  { code: 'UY', flag: '🇺🇾', lo: 'ອຸຣູໄກວ', th: 'อุรุกวัย', en: 'Uruguay', zh: '乌拉圭' },
+  { code: 'VE', flag: '🇻🇪', lo: 'ເວເນຊູເອລາ', th: 'เวเนซุเอลา', en: 'Venezuela', zh: '委内瑞拉' },
+  { code: 'CR', flag: '🇨🇷', lo: 'ຄອສຕາຣິກາ', th: 'คอสตาริกา', en: 'Costa Rica', zh: '哥斯达黎加' },
+  { code: 'PA', flag: '🇵🇦', lo: 'ປານາມາ', th: 'ปานามา', en: 'Panama', zh: '巴拿马' },
+  { code: 'CU', flag: '🇨🇺', lo: 'ຄິວບາ', th: 'คิวบา', en: 'Cuba', zh: '古巴' },
+  { code: 'JM', flag: '🇯🇲', lo: 'ຈາໄມກາ', th: 'จาเมกา', en: 'Jamaica', zh: '牙买加' },
+  { code: 'FJ', flag: '🇫🇯', lo: 'ຟິຈິ', th: 'ฟิจิ', en: 'Fiji', zh: '斐济' },
+  { code: 'PG', flag: '🇵🇬', lo: 'ປາປົວນິວກິນີ', th: 'ปาปัวนิวกินี', en: 'Papua New Guinea', zh: '巴布亚新几内亚' },
+  { code: 'AF', flag: '🇦🇫', lo: 'ອັຟການິສະຖານ', th: 'อัฟกานิสถาน', en: 'Afghanistan', zh: '阿富汗' },
+  { code: 'IR', flag: '🇮🇷', lo: 'ອີຣ່ານ', th: 'อิหร่าน', en: 'Iran', zh: '伊朗' },
+  { code: 'IQ', flag: '🇮🇶', lo: 'ອີຣັກ', th: 'อิรัก', en: 'Iraq', zh: '伊拉克' },
+  { code: 'KP', flag: '🇰🇵', lo: 'ເກົາຫຼີເໜືອ', th: 'เกาหลีเหนือ', en: 'North Korea', zh: '朝鲜' },
+  { code: 'GE', flag: '🇬🇪', lo: 'ຈໍເຈຍ', th: 'จอร์เจีย', en: 'Georgia', zh: '格鲁吉亚' },
+  { code: 'AZ', flag: '🇦🇿', lo: 'ອາເຊີໄບຈານ', th: 'อาเซอร์ไบจาน', en: 'Azerbaijan', zh: '阿塞拜疆' },
+  { code: 'AM', flag: '🇦🇲', lo: 'ອາເມເນຍ', th: 'อาร์เมเนีย', en: 'Armenia', zh: '亚美尼亚' },
+  { code: 'BY', flag: '🇧🇾', lo: 'ເບລາຣຸດ', th: 'เบลารุส', en: 'Belarus', zh: '白俄罗斯' },
+  { code: 'EE', flag: '🇪🇪', lo: 'ເອສໂຕເນຍ', th: 'เอสโตเนีย', en: 'Estonia', zh: '爱沙尼亚' },
+  { code: 'LV', flag: '🇱🇻', lo: 'ລັດເວຍ', th: 'ลัตเวีย', en: 'Latvia', zh: '拉脱维亚' },
+  { code: 'LT', flag: '🇱🇹', lo: 'ລິທົວເນຍ', th: 'ลิทัวเนีย', en: 'Lithuania', zh: '立陶宛' },
+];
+
+export function searchWorldCountries(query: string): WorldCountry[] {
+  const q = query.trim().toLowerCase();
+  if (!q) return [];
+  return WORLD_COUNTRIES.filter(
+    (c) =>
+      c.lo.toLowerCase().includes(q) ||
+      c.th.toLowerCase().includes(q) ||
+      c.en.toLowerCase().includes(q) ||
+      c.zh.toLowerCase().includes(q) ||
+      c.code.toLowerCase().includes(q)
+  ).slice(0, 12);
+}

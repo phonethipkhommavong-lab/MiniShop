@@ -1,0 +1,26 @@
+{
+  "name": "Mini Shop — ຮ້ານຄ້າອອນລາຍ",
+  "short_name": "Mini Shop",
+  "description": "Mini Shop ຮ້ານຄ້າອອນລາຍໂທນສີຟ້າອ່ອນ ເລືອກຊື້ສິນຄ້າ ຊຳລະເງິນ ແລະ ຕິດຕາມຄຳສັ່ງຊື້ໄດ້ທັນທີ",
+  "lang": "lo",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F6FBFE",
+  "theme_color": "#E5F2FF",
+  "icons": [
+    {
+      "src": "/icons/icon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/icon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

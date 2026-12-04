@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="lo">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#E5F2FF" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Mini Shop" />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="icon" type="image/png" href="/assets/aistudio/IMG_6175_8e7a3a83.png" />
+    <link rel="apple-touch-icon" href="/assets/aistudio/IMG_6175_8e7a3a83.png" />
+    <title>Mini Shop — ຮ້ານຄ້າອອນລາຍສິນຄ້າໄລຟ໌ສະໄຕລ໌ໂທນສີຟ້າອ່ອນ</title>
+    <meta name="description" content="Mini Shop ຮ້ານຄ້າອອນລາຍໂທນສີຟ້າອ່ອນ ສະໝັກສະມາຊິກ ເລືອກຊື້ສິນຄ້າ ຊຳລະເງິນ ບັນທຶກຂໍ້ມູນລູກຄ້າລົງ Google Sheets ແລະ ແຈ້ງເຕືອນຄຳສັ່ງຊື້ເຂົ້າ Gmail" />
+    <meta property="og:title" content="Mini Shop — ຮ້ານຄ້າອອນລາຍສິນຄ້າໄລຟ໌ສະໄຕລ໌" />
+    <meta property="og:description" content="ເລືອກເບິ່ງສິນຄ້າ ສະໝັກສະມາຊິກ ຊຳລະເງິນສະດວກ ພ້ອມຊິ້ງຂໍ້ມູນເຂົ້າ Google Sheets ແລະ ແຈ້ງເຕືອນເຂົ້າ Gmail" />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Lobster&display=swap" rel="stylesheet" />
+    <style>
+      #minishop-preloader {
+        position: fixed;
+        inset: 0;
+        z-index: 99999;
+        background: transparent;
+        pointer-events: none;
+        user-select: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      #ms-stage {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      #ms-droplets-svg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        overflow: visible;
+        filter: drop-shadow(0 3px 6px rgba(2, 132, 199, 0.38));
+      }
+      #ms-converge-ripple {
+        position: absolute;
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        border: 2px solid rgba(56, 189, 248, 0.72);
+        opacity: 0;
+        pointer-events: none;
+      }
+      #ms-logo-badge {
+        position: relative;
+        border-radius: 50%;
+        background-color: #A8EAF5;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow:
+          0 14px 32px rgba(14, 138, 184, 0.26),
+          0 4px 12px rgba(15, 23, 42, 0.08),
+          inset 0 2px 6px rgba(255, 255, 255, 0.8);
+        transform: scale(0);
+        opacity: 0;
+        will-change: transform, opacity;
+      }
+      #ms-logo-badge::before {
+        content: '';
+        position: absolute;
+        inset: 5px;
+        border-radius: 50%;
+        border: 1.5px solid rgba(255, 255, 255, 0.72);
+        pointer-events: none;
+      }
+      .ms-logo-svg {
+        width: 86%;
+        height: 86%;
+        filter: drop-shadow(0 4px 5px rgba(10, 114, 173, 0.34));
+        overflow: visible;
+      }
+      .ms-font {
+        font-family: 'Lobster', cursive;
+        font-weight: 700;
+      }
+    </style>
+  </head>
+  <body class="bg-[#F6FBFE] text-[#0F172A] antialiased selection:bg-[#BAE6FD] selection:text-[#0C4A6E]">
+    <!-- Mini Shop — Blue Water Droplet Swirl Preloader (120px, transparent background) -->
+    <div id="minishop-preloader" aria-hidden="true">
+      <div id="ms-stage" style="width:240px; height:240px;">
+        <svg viewBox="-160 -160 320 320" id="ms-droplets-svg">
+          <defs>
+            <linearGradient id="msBlueSeed" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#38BDF8" />
+              <stop offset="45%" stop-color="#0284C7" />
+              <stop offset="100%" stop-color="#0369A1" />
+            </linearGradient>
+            <linearGradient id="msBlueTrail" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#0284C7" stop-opacity="0.65" />
+              <stop offset="100%" stop-color="#38BDF8" stop-opacity="0" />
+            </linearGradient>
+          </defs>
+          <g id="ms-droplets-group"></g>
+        </svg>
+
+        <div id="ms-converge-ripple"></div>
+
+        <div id="ms-logo-badge" style="width:120px; height:120px;">
+          <svg viewBox="0 0 360 320" class="ms-logo-svg" aria-label="Mini Shop">
+            <defs>
+              <linearGradient id="msSurf" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#FFFFFF" />
+                <stop offset="50%" stop-color="#DCF8FE" />
+                <stop offset="100%" stop-color="#9BE5FA" />
+              </linearGradient>
+              <linearGradient id="msExtr" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#2BB5E8" />
+                <stop offset="100%" stop-color="#0D85C4" />
+              </linearGradient>
+            </defs>
+            <g>
+              <text x="180" y="142" text-anchor="middle" class="ms-font" font-size="104" fill="url(#msExtr)" stroke="url(#msExtr)" stroke-width="18" stroke-linejoin="round" transform="translate(0,7)">Mini</text>
+              <text x="180" y="142" text-anchor="middle" class="ms-font" font-size="104" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="13" stroke-linejoin="round">Mini</text>
+              <text x="180" y="142" text-anchor="middle" class="ms-font" font-size="104" fill="#66D4F5" stroke="#45C3EC" stroke-width="5" stroke-linejoin="round">Mini</text>
+              <text x="180" y="142" text-anchor="middle" class="ms-font" font-size="104" fill="url(#msSurf)">Mini</text>
+            </g>
+            <g>
+              <text x="180" y="246" text-anchor="middle" class="ms-font" font-size="108" fill="url(#msExtr)" stroke="url(#msExtr)" stroke-width="18" stroke-linejoin="round" transform="translate(0,7)">Shop</text>
+              <text x="180" y="246" text-anchor="middle" class="ms-font" font-size="108" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="13" stroke-linejoin="round">Shop</text>
+              <text x="180" y="246" text-anchor="middle" class="ms-font" font-size="108" fill="#66D4F5" stroke="#45C3EC" stroke-width="5" stroke-linejoin="round">Shop</text>
+              <text x="180" y="246" text-anchor="middle" class="ms-font" font-size="108" fill="url(#msSurf)">Shop</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+    <script>
+      (function () {
+        var preloader = document.getElementById('minishop-preloader');
+        var badge = document.getElementById('ms-logo-badge');
+        var ripple = document.getElementById('ms-converge-ripple');
+        var group = document.getElementById('ms-droplets-group');
+        if (!preloader || !badge || !group) return;
+
+        var logoSize = 120;
+        var orbitR = logoSize / 2 + 26;
+        var scaleF = logoSize / 150;
+        var count = 7;
+
+        var nodes = [];
+        for (var i = 0; i < count; i++) {
+          var g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+          var trail = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+          trail.setAttribute('d', 'M -3.5,4 L 0,26 L 3.5,4 Z');
+          trail.setAttribute('fill', 'url(#msBlueTrail)');
+          trail.setAttribute('opacity', '0');
+          var body = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+          body.setAttribute('d', 'M 0,-11 C 5.5,-3 7.5,2.5 7.5,6.5 C 7.5,11 4.2,14 0,14 C -4.2,14 -7.5,11 -7.5,6.5 C -7.5,2.5 -5.5,-3 0,-11 Z');
+          body.setAttribute('fill', 'url(#msBlueSeed)');
+          var shine = document.createElementNS('http://www.w3.org/2000/svg', 'ellipse');
+          shine.setAttribute('cx', '-2.2');
+          shine.setAttribute('cy', '3.5');
+          shine.setAttribute('rx', '1.6');
+          shine.setAttribute('ry', '4.2');
+          shine.setAttribute('transform', 'rotate(-16 -2.2 3.5)');
+          shine.setAttribute('fill', '#FFFFFF');
+          shine.setAttribute('opacity', '0.88');
+          g.appendChild(trail);
+          g.appendChild(body);
+          g.appendChild(shine);
+          group.appendChild(g);
+          nodes.push({ g: g, trail: trail, a: (i / count) * Math.PI * 2 });
+        }
+
+        function outBack(t) { return 1 + 2.70158 * Math.pow(t - 1, 3) + 1.70158 * Math.pow(t - 1, 2); }
+        function outCubic(t) { return 1 - Math.pow(1 - t, 3); }
+        function inCubic(t) { return t * t * t; }
+        function inOutCubic(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+
+        var start = null;
+        var done = false;
+        function finish() {
+          if (done) return;
+          done = true;
+          if (preloader && preloader.parentNode) preloader.remove();
+        }
+
+        function step(ts) {
+          if (done) return;
+          if (!start) start = ts;
+          var t = (ts - start) / 1000;
+          var ls = 0, lo = 1, dr = 0, sw = 0, ds = 0, dop = 0, top = 0, tilt = 0;
+
+          if (t < 0.35) {
+            var p1 = t / 0.35;
+            ls = 0.66 * outBack(Math.min(1, p1 * 1.15));
+            lo = Math.min(1, p1 * 3);
+            var b = outCubic(p1);
+            dr = orbitR * b; sw = p1 * 1.25; ds = scaleF * (0.45 + 0.55 * b);
+            dop = Math.min(1, p1 * 2.5); top = Math.sin(p1 * Math.PI) * 0.85; tilt = 28;
+          } else if (t < 0.65) {
+            var p2 = (t - 0.35) / 0.30;
+            ls = 0.66 + Math.sin(p2 * Math.PI) * 0.02;
+            dr = orbitR + Math.sin(p2 * Math.PI) * 5; sw = 1.25 + p2 * 1.45;
+            ds = scaleF; dop = 1; top = 0.25; tilt = 82;
+          } else if (t < 0.98) {
+            var p3 = (t - 0.65) / 0.33;
+            var imp = inCubic(p3);
+            ls = 0.66 + 0.34 * outBack(p3);
+            dr = orbitR * (1 - imp); sw = 2.70 + p3 * 2.1;
+            ds = scaleF * (1 - 0.45 * imp); dop = p3 > 0.85 ? (1 - p3) / 0.15 : 1;
+            top = Math.sin(p3 * Math.PI) * 0.95; tilt = 165;
+            if (p3 > 0.72 && ripple) {
+              var rp = (p3 - 0.72) / 0.28;
+              ripple.style.opacity = String((1 - rp) * 0.75);
+              ripple.style.transform = 'scale(' + (1 + rp * 0.32).toFixed(3) + ')';
+            }
+          } else if (t < 1.75) {
+            var p4 = (t - 0.98) / 0.77;
+            ls = 1.0; lo = 1; dop = 0;
+            if (ripple) {
+              ripple.style.opacity = String(Math.max(0, 0.25 * (1 - p4 * 3)));
+              ripple.style.transform = 'scale(' + (1.32 + p4 * 0.12).toFixed(3) + ')';
+            }
+          } else if (t < 2.15) {
+            var p5 = inOutCubic((t - 1.75) / 0.40);
+            ls = 1.0 + p5 * 0.14; lo = 1 - p5; dop = 0;
+            if (ripple) ripple.style.opacity = '0';
+          } else {
+            finish();
+            return;
+          }
+
+          badge.style.transform = 'scale(' + ls.toFixed(4) + ')';
+          badge.style.opacity = lo.toFixed(3);
+          for (var j = 0; j < nodes.length; j++) {
+            var n = nodes[j];
+            var th = n.a + sw;
+            var x = Math.cos(th) * dr;
+            var y = Math.sin(th) * dr;
+            var deg = (th * 180) / Math.PI + 90 + tilt;
+            n.g.setAttribute('transform', 'translate(' + x.toFixed(2) + ',' + y.toFixed(2) + ') rotate(' + deg.toFixed(1) + ') scale(' + ds.toFixed(3) + ')');
+            n.g.setAttribute('opacity', dop.toFixed(3));
+            n.trail.setAttribute('opacity', top.toFixed(3));
+          }
+          requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+        setTimeout(finish, 3200);
+      })();
+    </script>
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function () {
+          navigator.serviceWorker.register('/service-worker.js').catch(function () {});
+        });
+      }
+    </script>
+  </body>
+</html>

@@ -418,15 +418,37 @@ export async function fetchWithAutoRetry(
 
 export function installGlobalResilientFetch(): void {
   if (typeof window === 'undefined' || resilientFetchInstalled) return;
+  if (typeof window.fetch !== 'function') return;
   resilientFetchInstalled = true;
   rawFetchRef = window.fetch.bind(window);
 
-  window.fetch = (
+  const wrappedFetch: typeof window.fetch = (
     input: RequestInfo | URL,
     init?: RequestInit
   ): Promise<Response> => {
     return fetchWithAutoRetry(input, init, AUTO_RETRY_ATTEMPTS);
   };
+
+  try {
+    const desc = Object.getOwnPropertyDescriptor(window, 'fetch');
+    if (desc && !desc.writable && desc.configurable) {
+      Object.defineProperty(window, 'fetch', {
+        configurable: true,
+        writable: true,
+        value: wrappedFetch,
+      });
+    } else if (!desc || desc.writable || desc.set) {
+      window.fetch = wrappedFetch;
+    } else if (desc.configurable) {
+      Object.defineProperty(window, 'fetch', {
+        configurable: true,
+        writable: true,
+        value: wrappedFetch,
+      });
+    }
+  } catch {
+    // Environment exposes a non-configurable getter-only window.fetch; keep native fetch safely.
+  }
 }
 
 export function installGlobalErrorHandlers(): void {
